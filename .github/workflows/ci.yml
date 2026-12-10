@@ -10,7 +10,9 @@ on:
 
 # Jobs
 jobs:
-  build:
+  # Job build
+  example_job:
+    # Environnement de travail
     runs-on: ubuntu-slim
     steps:
       # Step example
