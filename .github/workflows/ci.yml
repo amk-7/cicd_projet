@@ -10,13 +10,20 @@ on:
 
 # Jobs
 jobs:
-  # Job build
+  # Job d'example
   example_job:
     # Environnement de travail
     runs-on: ubuntu-slim
     steps:
-      # Step example
+      # Step 1
       - name: Example
         run: echo "My CI"
+      - name: Show ip
+        run: ip a
+
+
+
+
+
 
 
