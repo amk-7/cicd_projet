@@ -18,8 +18,18 @@ jobs:
       # Step 1
       - name: Example
         run: echo "My CI"
+      # Step 2
       - name: Show ip
         run: ip a
+  # Test api 
+  test_api:
+    runs-on: ubuntu-slim
+    steps:
+      - name: "Test api endpoints"
+        run: node test.js
+
+
+
 
 
 
