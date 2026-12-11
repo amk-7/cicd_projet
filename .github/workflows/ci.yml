@@ -17,7 +17,7 @@ jobs:
     steps:
       # Step 1
       - name: Example
-        run: echo "My CI "
+        run: echo "My CI"
       # Step 2
       - name: Show ip
         run: ip a
@@ -42,7 +42,7 @@ jobs:
         run: docker build --check .
 
       - name: 2. Construire l'image docker
-        run: docker build -t api:v1 .
+        run: docker build -t amk07/api:v1 .
 
       - name: 3. Se connecter à docker hub 
         uses: docker/login-action@v4
@@ -51,7 +51,7 @@ jobs:
           password: ${{ secrets.DOKCER_HUB_PASSWORD }}
       
       - name: 4. Pousser l'image sur docker hub
-        run: docker push api:v1
+        run: docker push amk07/api:v1
 
 
 
