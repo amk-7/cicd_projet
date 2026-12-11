@@ -1,6 +1,6 @@
 # Push main
 # 1. Lancer les tests
-# 2. build
+# 2. build l'image
 # 3. push sur docker hub
 
 # Déclancheurs
@@ -30,6 +30,16 @@ jobs:
       # 2- lancer les tests
       - name: "Test api endpoints"
         run: node test.js
+
+  # Construire l'image
+  build_docker_image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier la validité du dockerfile
+        run: docker build --check .
+      - name: Construire l'image docker
+        run: docker build -t api:v1 .
 
 
 
